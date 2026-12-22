@@ -1,18 +1,18 @@
 # 📱 Common Prompt — Build a Flutter Mobile App
 
 > **Before pasting:** open your AI chat, **add the agent/model** you want to use, **select it**,
-> then paste the block below. Fill in the five `<...>` lines and send.
+> then paste the block below. Review the app details, then send.
 
 ---
 
 ```text
 Build a mobile application with Flutter.
 
-App name: <YOUR APP NAME>
-Statement: <1-2 lines: what the app does, and who it is for>
-Outcome: <1-2 lines: what "done" looks like when you open the app>
-Template: <TEMPLATE REPO URL, or the folder path on this machine>
-Working folder: Source-Code (the Flutter project lives and runs from here)
+App name: Stocka
+Statement: Communities need practical guidance to handle supply inventory before and during an incident. This solution organizes essential safety information and response steps so users can act more confidently.
+Outcome: Users can maintain organized supply inventory records, update entries over time, and retrieve a clear summary of current status.
+Template: Common Template
+
 
 STANDING RULES - apply to every step below:
 - COMMIT CHECKPOINT: after finishing a step, or after any change at all, list the changed files
@@ -112,7 +112,6 @@ FINAL REPORT - list for me:
 ```
 
 ---
-
 ## Folder roles
 
 | Folder | Purpose |
