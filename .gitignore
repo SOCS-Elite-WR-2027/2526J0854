@@ -8,6 +8,22 @@
 **/.flutter-plugins-dependencies
 *.cache.dill*
 
+# Local secrets and signing credentials
+.env
+.env.*
+!.env.example
+**/key.properties
+**/*.jks
+**/*.keystore
+**/*.p12
+**/*.pem
+**/*.key
+**/google-services.json
+**/GoogleService-Info.plist
+
+# Generated APKs
+apk/*.apk
+
 # Session logs stay local; the folder is kept via .gitkeep
 *.log
 !**/.gitkeep

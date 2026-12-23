@@ -46,3 +46,21 @@ app.*.map.json
 
 # Widget Preview related
 .widget_preview/
+
+# Firebase client config (fill locally from Firebase Console)
+firebase_config.json
+
+# Local secrets and signing credentials
+.env
+.env.*
+!.env.example
+**/key.properties
+**/*.jks
+**/*.keystore
+**/google-services.json
+**/GoogleService-Info.plist
+
+# Local build artifacts
+**/.dart_tool.locked/
+**/build.stale.*/
+**/buildd/

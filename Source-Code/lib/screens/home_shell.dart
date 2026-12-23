@@ -1,4 +1,4 @@
-﻿import 'package:material_ui/material_ui.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'dashboard_screen.dart';
 import 'inventory_screen.dart';
@@ -6,7 +6,16 @@ import 'response_screen.dart';
 import 'settings_screen.dart';
 
 class HomeShell extends StatefulWidget {
-  const HomeShell({super.key});
+  const HomeShell({
+    super.key,
+    required this.themeMode,
+    required this.onThemeModeChanged,
+    required this.onSignOut,
+  });
+
+  final ThemeMode themeMode;
+  final Future<void> Function(ThemeMode) onThemeModeChanged;
+  final Future<void> Function() onSignOut;
 
   @override
   State<HomeShell> createState() => _HomeShellState();
@@ -15,17 +24,21 @@ class HomeShell extends StatefulWidget {
 class _HomeShellState extends State<HomeShell> {
   int _index = 0;
 
-  static const List<Widget> _screens = <Widget>[
-    DashboardScreen(),
-    InventoryScreen(),
-    ResponseScreen(),
-    SettingsScreen(),
-  ];
+  Widget _screenAt(int index) => switch (index) {
+    0 => const DashboardScreen(),
+    1 => const InventoryScreen(),
+    2 => const ResponseScreen(),
+    _ => SettingsScreen(
+      themeMode: widget.themeMode,
+      onThemeModeChanged: widget.onThemeModeChanged,
+      onSignOut: widget.onSignOut,
+    ),
+  };
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: _screens[_index],
+      body: _screenAt(_index),
       bottomNavigationBar: NavigationBar(
         selectedIndex: _index,
         onDestinationSelected: (int value) {
